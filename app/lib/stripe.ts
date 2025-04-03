@@ -36,10 +36,10 @@ if (!stripeSecretKey) {
   });
 }
 
-// Define product prices
+// Define product prices - use NEXT_PUBLIC_ for client access
 export const STRIPE_PRICES = {
-  MONTHLY: process.env.STRIPE_PRICE_MONTHLY || 'price_monthly',
-  LIFETIME: process.env.STRIPE_PRICE_LIFETIME || 'price_lifetime'
+  MONTHLY: process.env.NEXT_PUBLIC_STRIPE_PRICE_MONTHLY || process.env.STRIPE_PRICE_MONTHLY || 'price_monthly',
+  LIFETIME: process.env.NEXT_PUBLIC_STRIPE_PRICE_LIFETIME || process.env.STRIPE_PRICE_LIFETIME || 'price_lifetime'
 };
 
 // Define subscription types
