@@ -1,10 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    esmExternals: 'loose', // Helps with ESM compatibility issues
-    serverComponentsExternalPackages: ['@prisma/client', 'bcryptjs'],
-  },
+  // Updated configuration based on Next.js 15 requirements
+  serverExternalPackages: ['@prisma/client', 'bcryptjs'],
   eslint: {
     ignoreDuringBuilds: true, // Ignore ESLint errors during build
   },
