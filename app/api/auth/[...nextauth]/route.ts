@@ -1,0 +1,51 @@
+import NextAuth from "next-auth";
+import GithubProvider from "next-auth/providers/github";
+
+// Configure NextAuth with GitHub provider
+const handler = NextAuth({
+  providers: [
+    GithubProvider({
+      clientId: process.env.GITHUB_ID || "",
+      clientSecret: process.env.GITHUB_SECRET || "",
+      // Request permission to access repositories and user data
+      authorization: {
+        params: {
+          scope: "read:user user:email repo",
+        },
+      },
+    }),
+  ],
+  secret: process.env.NEXTAUTH_SECRET,
+  debug: process.env.NODE_ENV === "development",
+  callbacks: {
+    async jwt({ token, account }) {
+      // Persist the OAuth access_token to the token right after signin
+      if (account) {
+        token.accessToken = account.access_token;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      // Send access token to client
+      session.accessToken = token.accessToken;
+      return session;
+    },
+  },
+  pages: {
+    signIn: "/",
+    error: "/", // Error code passed in query string as ?error=
+  },
+  logger: {
+    error(code, metadata) {
+      console.error(`NextAuth Error: ${code}`, metadata);
+    },
+    warn(code) {
+      console.warn(`NextAuth Warning: ${code}`);
+    },
+    debug(code, metadata) {
+      console.debug(`NextAuth Debug: ${code}`, metadata);
+    },
+  },
+});
+
+export { handler as GET, handler as POST }; 
