@@ -18,7 +18,7 @@ export default function CheckoutButton({ planType, className, children }: Checko
 
   const handleCheckout = async () => {
     if (!session) {
-      signIn('github');
+      signIn('github', { prompt: 'login', callbackUrl: '/' });
       return;
     }
 

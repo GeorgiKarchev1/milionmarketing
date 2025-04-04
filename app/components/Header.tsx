@@ -53,7 +53,7 @@ export default function Header() {
                   </div>
                 </div>
                 <button
-                  onClick={() => signOut()}
+                  onClick={() => signOut({ callbackUrl: '/' })}
                   className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg text-sm hover:from-blue-600 hover:to-purple-700 transition-all whitespace-nowrap"
                 >
                   Sign Out
@@ -61,7 +61,7 @@ export default function Header() {
               </div>
             ) : (
               <button
-                onClick={() => signIn('github')}
+                onClick={() => signIn('github', { prompt: 'login', callbackUrl: '/' })}
                 className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg text-sm hover:from-blue-600 hover:to-purple-700 transition-all"
               >
                 Sign In with GitHub
@@ -99,7 +99,7 @@ export default function Header() {
               </>
             ) : (
               <button
-                onClick={() => signIn('github')}
+                onClick={() => signIn('github', { prompt: 'login', callbackUrl: '/' })}
                 className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg text-xs hover:from-blue-600 hover:to-purple-700 transition-all"
               >
                 Sign In
@@ -116,7 +116,7 @@ export default function Header() {
             {session.user?.name}
           </div>
           <button
-            onClick={() => signOut()}
+            onClick={() => signOut({ callbackUrl: '/' })}
             className="w-full text-left py-2 px-3 text-sm text-gray-300 hover:bg-gray-700 rounded transition-colors"
           >
             Sign Out
