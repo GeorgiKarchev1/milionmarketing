@@ -4,6 +4,7 @@ import { useSession, signIn } from 'next-auth/react';
 import { useState } from 'react';
 import { SpinnerCircular } from 'spinners-react';
 import { STRIPE_PRICES } from '@/app/lib/stripe';
+import { usePremium } from './ReadmeGenerator';
 
 interface CheckoutButtonProps {
   planType: 'monthly' | 'lifetime';
@@ -13,12 +14,20 @@ interface CheckoutButtonProps {
 
 export default function CheckoutButton({ planType, className, children }: CheckoutButtonProps) {
   const { data: session } = useSession();
+  const { isPremium } = usePremium();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleCheckout = async () => {
     if (!session) {
       signIn('github', { prompt: 'login', callbackUrl: '/' });
+      return;
+    }
+
+    // If user already has premium access, show a message
+    if (isPremium) {
+      setError("You already have premium access!");
+      setTimeout(() => setError(null), 3000);
       return;
     }
 
@@ -65,14 +74,16 @@ export default function CheckoutButton({ planType, className, children }: Checko
     <div>
       <button
         onClick={handleCheckout}
-        disabled={isLoading}
-        className={`relative ${className}`}
+        disabled={isLoading || isPremium}
+        className={`relative ${className} ${isPremium ? 'opacity-60 cursor-not-allowed' : ''}`}
       >
         {isLoading ? (
           <div className="flex items-center justify-center">
             <SpinnerCircular size={24} color="currentColor" secondaryColor="rgba(255,255,255,0.2)" />
             <span className="ml-2">Processing...</span>
           </div>
+        ) : isPremium ? (
+          "Already Premium"
         ) : (
           children
         )}

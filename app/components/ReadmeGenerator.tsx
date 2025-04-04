@@ -1,10 +1,48 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import { useSession, signIn } from 'next-auth/react';
 import MarkdownPreview from './MarkdownPreview';
 import { RepositoryData } from '@/app/types';
 import Link from 'next/link';
+
+// Admin user email
+const ADMIN_EMAIL = 'goshoo429@gmail.com';
+
+// Create a context for premium status
+export const PremiumContext = createContext<{
+  isPremium: boolean;
+  isPremiumEnabled: boolean;
+  togglePremium?: () => void;
+}>({
+  isPremium: false,
+  isPremiumEnabled: true,
+});
+
+export const usePremium = () => useContext(PremiumContext);
+
+// Export provider to wrap the app
+export function PremiumProvider({ children }: { children: React.ReactNode }) {
+  const { data: session } = useSession();
+  const [premiumEnabled, setPremiumEnabled] = useState(true);
+  
+  // Check if user is admin
+  const isAdmin = session?.user?.email === ADMIN_EMAIL;
+  
+  // Check if user has premium access
+  const isPremium = isAdmin && premiumEnabled;
+  
+  // Toggle premium status
+  const togglePremium = () => {
+    setPremiumEnabled(!premiumEnabled);
+  };
+  
+  return (
+    <PremiumContext.Provider value={{ isPremium, isPremiumEnabled: premiumEnabled, togglePremium }}>
+      {children}
+    </PremiumContext.Provider>
+  );
+}
 
 const TEMPLATES = [
   {
@@ -57,6 +95,7 @@ interface ReadmeGeneratorProps {
 
 export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProps) {
   const { data: session } = useSession();
+  const { isPremium } = usePremium(); // Use the context instead of direct check
   const [repoUrl, setRepoUrl] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState(TEMPLATES[0]);
   const [isLoading, setIsLoading] = useState(false);
@@ -70,10 +109,6 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
   // Free tier limits
   const FREE_GENERATION_LIMIT = 3;
   
-  // For demonstration, we're checking if the user has premium access
-  // In a real implementation, you would check a specific premium flag in the user's profile or database
-  const isPremiumUser = session?.user?.email === 'goshoo429@gmail.com'; // Give premium access to specific admin email
-
   // Load generation count from localStorage on component mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -93,7 +128,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
       if (templateId) {
         const template = TEMPLATES.find(t => t.id === templateId);
         if (template) {
-          if (template.premium && !isPremiumUser) {
+          if (template.premium && !isPremium) {
             setShowPremiumAlert(true);
           } else {
             setSelectedTemplate(template);
@@ -101,11 +136,11 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
         }
       }
     }
-  }, [isPremiumUser]);
+  }, [isPremium]);
   
   // Handle template selection with premium check
   const handleTemplateSelect = (template: typeof TEMPLATES[0]) => {
-    if (template.premium && !isPremiumUser) {
+    if (template.premium && !isPremium) {
       setShowPremiumAlert(true);
       // Don't update the selection for non-premium users
       return;
@@ -132,13 +167,13 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
     }
     
     // Check if free user has reached generation limit
-    if (!isPremiumUser && generationCount >= FREE_GENERATION_LIMIT) {
+    if (!isPremium && generationCount >= FREE_GENERATION_LIMIT) {
       setShowLimitAlert(true);
       return;
     }
     
     // Prevent premium template usage for non-premium users
-    if (selectedTemplate.premium && !isPremiumUser) {
+    if (selectedTemplate.premium && !isPremium) {
       setShowPremiumAlert(true);
       return;
     }
@@ -168,7 +203,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
       setRepoData(data);
       
       // Increment and save generation count for free users
-      if (!isPremiumUser) {
+      if (!isPremium) {
         const newCount = generationCount + 1;
         setGenerationCount(newCount);
         localStorage.setItem('readmeGenerationCount', newCount.toString());
@@ -339,7 +374,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
               <label className="block text-sm font-medium text-gray-300">
                 Select Template
               </label>
-              {isPremiumUser ? (
+              {isPremium ? (
                 <span className="text-xs bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-2 py-0.5 rounded-full font-medium">
                   Premium Enabled
                 </span>
@@ -358,7 +393,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
                     selectedTemplate.id === template.id
                       ? 'border-blue-500 bg-blue-500/10'
                       : 'border-gray-700 bg-gray-800/50 hover:border-gray-500'
-                  } ${template.premium && !isPremiumUser ? 'opacity-60' : ''}`}
+                  } ${template.premium && !isPremium ? 'opacity-60' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <h3 className="font-semibold text-lg mb-1">{template.name}</h3>
@@ -373,7 +408,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
                   </div>
                   <p className="text-gray-400 text-sm">{template.description}</p>
                   
-                  {template.premium && !isPremiumUser && (
+                  {template.premium && !isPremium && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-lg">
                       <div className="bg-black/80 rounded-full p-1.5">
                         <svg className="h-5 w-5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -396,7 +431,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               type="submit"
-              disabled={isLoading || (selectedTemplate.premium && !isPremiumUser)}
+              disabled={isLoading || (selectedTemplate.premium && !isPremium)}
               className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
@@ -413,7 +448,7 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
             </button>
           </div>
           
-          {!isPremiumUser && session && (
+          {!isPremium && session && (
             <div className="mt-4 text-center">
               <p className="text-sm text-gray-400">
                 <span className="font-medium">{FREE_GENERATION_LIMIT - generationCount}</span> free generations remaining

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useSession, signIn, signOut } from 'next-auth/react';
+import { usePremium } from './ReadmeGenerator';
 
 // Admin user email (should match the one in API routes)
 const ADMIN_EMAIL = 'goshoo429@gmail.com'; // Admin email
@@ -11,8 +12,11 @@ export default function Header() {
   const { data: session } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
-  // Check if user has premium access
-  const isPremium = session?.user?.email === ADMIN_EMAIL;
+  // Use premium context instead of local state
+  const { isPremium, isPremiumEnabled, togglePremium } = usePremium();
+  
+  // Check if user is admin
+  const isAdmin = session?.user?.email === ADMIN_EMAIL;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800">
@@ -46,10 +50,24 @@ export default function Header() {
                           PREMIUM
                         </span>
                       )}
+                      {isAdmin && (
+                        <span className="ml-2 text-xs bg-gradient-to-r from-red-400 to-red-500 text-white px-1.5 py-0.5 rounded-full font-medium">
+                          ADMIN
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs text-gray-400 block">
                       {isPremium ? 'Access to all templates' : 'Free tier'}
                     </span>
+                    {/* Premium toggle for admin */}
+                    {isAdmin && (
+                      <button 
+                        onClick={togglePremium}
+                        className="text-xs mt-1 underline text-blue-400 hover:text-blue-300"
+                      >
+                        {isPremiumEnabled ? 'Disable Premium' : 'Enable Premium'}
+                      </button>
+                    )}
                   </div>
                 </div>
                 <button
@@ -77,6 +95,11 @@ export default function Header() {
                   {isPremium && (
                     <span className="inline-flex items-center px-2 py-1 text-xs bg-gradient-to-r from-amber-400 to-yellow-500 text-black rounded-full font-medium">
                       PREMIUM
+                    </span>
+                  )}
+                  {isAdmin && (
+                    <span className="inline-flex items-center ml-1 px-2 py-1 text-xs bg-gradient-to-r from-red-400 to-red-500 text-white rounded-full font-medium">
+                      A
                     </span>
                   )}
                 </div>
@@ -115,6 +138,15 @@ export default function Header() {
           <div className="mb-2 text-sm text-gray-300 font-medium">
             {session.user?.name}
           </div>
+          {/* Premium toggle for admin (mobile) */}
+          {isAdmin && (
+            <button 
+              onClick={togglePremium}
+              className="block w-full text-left py-2 px-3 text-sm text-blue-400 hover:bg-gray-700 rounded transition-colors mb-2"
+            >
+              {isPremiumEnabled ? 'Disable Premium' : 'Enable Premium'}
+            </button>
+          )}
           <button
             onClick={() => signOut({ callbackUrl: '/' })}
             className="w-full text-left py-2 px-3 text-sm text-gray-300 hover:bg-gray-700 rounded transition-colors"
