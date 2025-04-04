@@ -60,10 +60,10 @@ const TEMPLATES = [
     premium: false,
   },
   {
-    id: 'playful',
-    name: 'Playful',
-    description: 'Fun README with emojis and colorful elements',
-    styleClass: 'playful',
+    id: 'developer',
+    name: 'Developer',
+    description: 'GitHub-optimized README for working projects',
+    styleClass: 'developer',
     premium: false,
   },
   {

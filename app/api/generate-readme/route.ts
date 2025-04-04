@@ -13,6 +13,10 @@ const TEMPLATE_STYLES = {
     description: "Simple and concise",
     prompt: "Create a minimalist README that focuses only on the essential information, using short paragraphs and minimal decoration."
   },
+  developer: {
+    description: "Developer-friendly",
+    prompt: "Create a focused, practical README optimized for GitHub display. Include standard sections (installation, usage, features, API if relevant), working code examples that can be copied directly, useful command-line examples, and only include badges that provide actual value. Avoid excessive styling or elements that won't render properly on GitHub. Focus on making the README immediately useful to developers who want to understand and use the project."
+  },
   detailed: {
     description: "Comprehensive documentation",
     prompt: "Create a comprehensive README with extensive documentation, detailed code examples, usage scenarios, and thorough explanations."

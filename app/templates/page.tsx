@@ -19,10 +19,10 @@ const TEMPLATES = [
     premium: false,
   },
   {
-    id: 'detailed',
-    name: 'Detailed',
-    description: 'Comprehensive documentation README',
-    features: ['In-depth documentation', 'Command reference', 'File structure details', 'Troubleshooting section'],
+    id: 'developer',
+    name: 'Developer',
+    description: 'GitHub-optimized README for working projects',
+    features: ['Clean, compatible styling', 'Working code examples', 'Practical documentation', 'Standard sections'],
     premium: false,
   },
   {

@@ -30,8 +30,8 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
         };
       case 'developer':
         return {
-          className: "markdown-preview prose prose-invert max-w-none font-sans bg-gradient-to-b from-gray-900 to-gray-800 p-6 rounded-lg border border-blue-900/30 animate-fade-in",
-          syntaxTheme: oneDark,
+          className: "markdown-preview prose prose-invert max-w-none font-sans p-6 rounded-lg animate-fade-in",
+          syntaxTheme: vscDarkPlus,
           isDeveloper: true
         };
       case 'minimalistPro':
@@ -82,53 +82,57 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
       );
     }
     
-    // For playful template, add emojis to headers
-    if (templateType === 'playful') {
+    // For developer template, add practical, useful modifications
+    if (templateType === 'developer') {
       let processedText = markdown.replace(
         /^# (.+)$/gm, 
-        '# 🎉 $1 🎉'
+        '# $1'
       );
       
       processedText = processedText.replace(
         /^## Installation$/gmi, 
-        '## 📥 Installation 🚀'
+        '## Installation'
       );
       
       processedText = processedText.replace(
         /^## Usage$/gmi, 
-        '## 🎮 Usage 🕹️'
+        '## Usage'
       );
       
       processedText = processedText.replace(
         /^## Features$/gmi, 
-        '## ✨ Features 🌟'
+        '## Features'
       );
       
       processedText = processedText.replace(
         /^## API$/gmi, 
-        '## 📚 API 🤖'
+        '## API'
       );
       
       processedText = processedText.replace(
         /^## Contributing$/gmi, 
-        '## 👥 Contributing 🤝'
+        '## Contributing'
       );
       
       processedText = processedText.replace(
         /^## License$/gmi, 
-        '## ⚖️ License 📜'
+        '## License'
       );
 
-      // Add fun tips section if it doesn't exist
-      if (!processedText.includes('## Fun Tips')) {
-        processedText += '\n\n## 💡 Fun Tips 🎯\n\n';
-        processedText += '- 🚀 **Pro tip:** Star this repo to make your day brighter!\n';
-        processedText += '- 🎨 **Design tip:** The most creative ideas come after midnight (and coffee)!\n';
-        processedText += '- 🤪 **Dev humor:** Why do programmers prefer dark mode? Because light attracts bugs!\n';
+      // Add quick start section if it doesn't exist
+      if (!processedText.includes('## Quick Start')) {
+        const installPos = processedText.indexOf('## Installation');
+        if (installPos > 0) {
+          const quickStart = '\n\n## Quick Start\n\n```bash\n# Clone the repository\ngit clone ' + 
+            'https://github.com/username/repository\n\n# Install dependencies\nnpm install\n\n# Run the project\nnpm start\n```\n\n';
+          processedText = processedText.slice(0, installPos) + quickStart + processedText.slice(installPos);
+        }
       }
       
       return processedText;
     }
+    
+    // For playful template, add emojis to headers (REMOVED - replaced with developer theme)
     
     // For modern template, add emoji to headers
     if (templateType === 'modern') {
@@ -231,15 +235,13 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
                 ? <h1 {...props} className="text-3xl font-bold text-blue-300" />
                 : specialStyles.isTechShowcase
                   ? <h1 {...props} className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 inline-block text-transparent bg-clip-text" />
-                  : specialStyles.isPlayful
-                    ? <h1 {...props} className="text-3xl font-extrabold bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 inline-block text-transparent bg-clip-text pb-2 border-b-2 border-pink-500/30 animate-pulse" />
-                    : specialStyles.isDeveloper
-                      ? <h1 {...props} className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 inline-block text-transparent bg-clip-text pb-2 border-b border-gray-700" />
-                      : specialStyles.isEnterprise
-                        ? <h1 {...props} className="text-3xl font-bold text-white border-b border-gray-700 pb-2" />
-                        : specialStyles.isModern
-                          ? <h1 {...props} className="text-3xl font-extrabold bg-gradient-to-r from-yellow-400 to-orange-500 inline-block text-transparent bg-clip-text pb-1" />
-                          : <h1 {...props} />,
+                  : specialStyles.isDeveloper
+                    ? <h1 {...props} className="text-3xl font-bold text-white" />
+                    : specialStyles.isEnterprise
+                      ? <h1 {...props} className="text-3xl font-bold text-white border-b border-gray-700 pb-2" />
+                      : specialStyles.isModern
+                        ? <h1 {...props} className="text-3xl font-extrabold bg-gradient-to-r from-yellow-400 to-orange-500 inline-block text-transparent bg-clip-text pb-1" />
+                        : <h1 {...props} />,
           h2: props => 
             specialStyles.isMinimalist 
               ? <h2 {...props} className="text-2xl font-light tracking-tight border-b border-gray-700 pb-1 text-white" /> 
@@ -247,24 +249,20 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
                 ? <h2 {...props} className="text-2xl font-semibold text-blue-400 border-b border-gray-700 pb-2 mt-8" />
                 : specialStyles.isTechShowcase
                   ? <h2 {...props} className="text-2xl font-semibold flex items-center gap-2" />
-                  : specialStyles.isPlayful
-                    ? <h2 {...props} className="text-2xl font-bold text-pink-300 mt-8 flex items-center" />
-                    : specialStyles.isDeveloper
-                      ? <h2 {...props} className="text-2xl font-semibold text-indigo-300 mt-8" />
-                      : specialStyles.isEnterprise
-                        ? <h2 {...props} className="text-2xl font-semibold text-blue-200 mt-8" />
-                        : specialStyles.isModern
-                          ? <h2 {...props} className="text-2xl font-bold text-yellow-300 mt-8 flex items-center" />
-                          : <h2 {...props} />,
+                  : specialStyles.isDeveloper
+                    ? <h2 {...props} className="text-2xl font-semibold text-white border-b border-gray-700 pb-2 mt-8" />
+                    : specialStyles.isEnterprise
+                      ? <h2 {...props} className="text-2xl font-semibold text-blue-200 mt-8" />
+                      : specialStyles.isModern
+                        ? <h2 {...props} className="text-2xl font-bold text-yellow-300 mt-8 flex items-center" />
+                        : <h2 {...props} />,
           h3: props =>
             specialStyles.isDocumentation
               ? <h3 {...props} className="text-xl font-medium text-blue-400 mt-6" />
               : specialStyles.isTechShowcase
                 ? <h3 {...props} className="text-xl font-medium text-blue-300" />
-                : specialStyles.isPlayful
-                  ? <h3 {...props} className="text-xl font-semibold text-purple-300 mt-6" />
                 : specialStyles.isDeveloper
-                  ? <h3 {...props} className="text-xl font-medium text-indigo-200 mt-6" />
+                  ? <h3 {...props} className="text-xl font-medium text-white mt-6" />
                 : specialStyles.isEnterprise
                   ? <h3 {...props} className="text-xl font-medium text-blue-300 mt-6" />
                   : specialStyles.isModern
