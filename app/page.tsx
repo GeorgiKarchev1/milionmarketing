@@ -145,12 +145,17 @@ export default function Home() {
             >
               Generate Your README
             </Link>
-            <Link 
-              href="#features" 
+            <button 
+              onClick={() => {
+                const featuresSection = document.getElementById('features');
+                if (featuresSection) {
+                  featuresSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
               className="w-full sm:w-auto px-6 py-3 bg-gray-800 rounded-lg text-lg font-semibold hover:bg-gray-700 transition-all transform hover:scale-105 flex-1 sm:flex-initial text-center"
             >
               See Features
-            </Link>
+            </button>
           </div>
         </div>
       </section>
