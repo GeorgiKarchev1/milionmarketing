@@ -11,10 +11,15 @@ const handler = NextAuth({
       authorization: {
         params: {
           scope: "read:user user:email repo",
+          prompt: "consent", // Force GitHub to ask for authorization every time
         },
       },
     }),
   ],
+  session: {
+    strategy: "jwt",
+    maxAge: 24 * 60 * 60, // 24 hours
+  },
   secret: process.env.NEXTAUTH_SECRET,
   debug: process.env.NODE_ENV === "development",
   callbacks: {
