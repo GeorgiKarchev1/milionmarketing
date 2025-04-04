@@ -308,6 +308,187 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Customer Reviews Section */}
+      <section className="py-24 px-4 md:px-8 bg-gradient-to-r from-blue-900/20 via-purple-900/20 to-gray-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="inline-block px-4 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full text-blue-400 font-medium text-sm mb-4">
+              TESTIMONIALS
+            </span>
+            <h2 className="text-4xl font-bold mb-4">
+              What Our Users Say
+            </h2>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Join thousands of developers who have transformed their repositories with QuickReadme
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Review 1 */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-8 border border-gray-700 hover:border-blue-500 transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-blue-500/10 relative">
+              <div className="absolute -top-4 -right-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg text-white">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                </svg>
+              </div>
+              
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://i.pravatar.cc/100?img=1" 
+                  alt="User avatar" 
+                  className="w-12 h-12 rounded-full border-2 border-blue-500"
+                />
+                <div className="ml-4">
+                  <h4 className="font-bold text-lg">Sarah Johnson</h4>
+                  <p className="text-gray-400 text-sm">Full Stack Developer</p>
+                </div>
+              </div>
+              
+              <div className="mb-4 flex">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <svg key={star} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <p className="text-gray-300 mb-4">
+                "QuickReadme saved me hours of documentation work. The AI-generated READMEs are professional and well-structured. I use it for all my projects now!"
+              </p>
+              
+              <div className="text-blue-400 text-sm font-medium">
+                Used for 15+ repositories
+              </div>
+            </div>
+            
+            {/* Review 2 */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-8 border border-gray-700 hover:border-purple-500 transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-purple-500/10 relative mt-6 md:mt-0">
+              <div className="absolute -top-4 -right-4 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg text-white">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                </svg>
+              </div>
+              
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://i.pravatar.cc/100?img=12" 
+                  alt="User avatar" 
+                  className="w-12 h-12 rounded-full border-2 border-purple-500"
+                />
+                <div className="ml-4">
+                  <h4 className="font-bold text-lg">Daniel Chen</h4>
+                  <p className="text-gray-400 text-sm">Open Source Contributor</p>
+                </div>
+              </div>
+              
+              <div className="mb-4 flex">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <svg key={star} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <p className="text-gray-300 mb-4">
+                "The premium templates are worth every penny! My projects look so much more professional now, and I've noticed increased engagement from potential contributors."
+              </p>
+              
+              <div className="text-purple-400 text-sm font-medium">
+                Premium user since 2023
+              </div>
+            </div>
+            
+            {/* Review 3 */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-8 border border-gray-700 hover:border-green-500 transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-green-500/10 relative mt-6 lg:mt-0">
+              <div className="absolute -top-4 -right-4 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg text-white">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                </svg>
+              </div>
+              
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://i.pravatar.cc/100?img=5" 
+                  alt="User avatar" 
+                  className="w-12 h-12 rounded-full border-2 border-green-500"
+                />
+                <div className="ml-4">
+                  <h4 className="font-bold text-lg">Emma Rodriguez</h4>
+                  <p className="text-gray-400 text-sm">Frontend Engineer</p>
+                </div>
+              </div>
+              
+              <div className="mb-4 flex">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <svg key={star} className={`w-5 h-5 ${star <= 4 ? 'text-yellow-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <p className="text-gray-300 mb-4">
+                "QuickReadme understands exactly what makes a good documentation. The templates are visually appealing and well-organized. Would recommend to any developer!"
+              </p>
+              
+              <div className="text-green-400 text-sm font-medium">
+                Recommended to 8 colleagues
+              </div>
+            </div>
+          </div>
+
+          {/* Review Animation - Improved Scrolling Testimonials */}
+          <div className="mt-16 relative">
+            <div className="testimonial-container w-full max-w-full md:max-w-4xl mx-auto py-4 px-1">
+              <div className="testimonial-scroll">
+                {/* First set of testimonials */}
+                {[
+                  "Amazing tool!", 
+                  "Saved me hours of work", 
+                  "Best README generator", 
+                  "Worth every penny", 
+                  "So easy to use",
+                  "Professional results", 
+                  "Perfect documentation",
+                  "Game changer for my repos",
+                  "Beautiful templates",
+                  "Clean code"
+                ].map((text, index) => (
+                  <div 
+                    key={index} 
+                    className="testimonial-item flex-shrink-0 inline-flex items-center justify-center px-4 py-2 mx-2 rounded-full bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-blue-800/50 shadow-lg"
+                  >
+                    <span className="mr-2 text-yellow-400">★</span>
+                    <span className="text-white font-medium whitespace-nowrap">{text}</span>
+                  </div>
+                ))}
+                
+                {/* Duplicate set for continuous animation */}
+                {[
+                  "Amazing tool!", 
+                  "Saved me hours of work", 
+                  "Best README generator", 
+                  "Worth every penny", 
+                  "So easy to use",
+                  "Professional results", 
+                  "Perfect documentation",
+                  "Game changer for my repos",
+                  "Beautiful templates",
+                  "Clean code"
+                ].map((text, index) => (
+                  <div 
+                    key={`dup-${index}`} 
+                    className="testimonial-item flex-shrink-0 inline-flex items-center justify-center px-4 py-2 mx-2 rounded-full bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-blue-800/50 shadow-lg"
+                  >
+                    <span className="mr-2 text-yellow-400">★</span>
+                    <span className="text-white font-medium whitespace-nowrap">{text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing Section */}
       <section id="pricing" className="py-20 px-4 md:px-8 bg-gradient-to-r from-gray-900 via-indigo-900/20 to-gray-900">
         <div className="max-w-6xl mx-auto">

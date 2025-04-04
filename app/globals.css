@@ -411,3 +411,52 @@ header {
 .modal, .dialog {
   z-index: 40;
 }
+
+/* Testimonial animations */
+@keyframes smooth-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-scroll {
+  display: flex;
+  width: fit-content;
+  animation: smooth-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-scroll:hover {
+  animation-play-state: paused;
+}
+
+.testimonial-container {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+/* Testimonial item hover effect */
+.testimonial-item {
+  transition: all 0.3s ease;
+}
+
+.testimonial-item:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+@keyframes gentle-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.1);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
