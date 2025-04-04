@@ -635,7 +635,7 @@ export default function Home() {
           </div>
           
           <div className="mt-12 text-center">
-            <p className="text-gray-400">Have questions? <a href="#" className="text-blue-400 hover:underline">Contact us</a></p>
+            <p className="text-gray-400">Have questions? <a href="mailto:support@quickreadme.com" className="text-blue-400 hover:underline">Contact us</a></p>
           </div>
         </div>
       </section>

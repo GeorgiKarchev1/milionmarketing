@@ -177,7 +177,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 <div>
                   <p className="text-gray-400 mb-1 text-sm">Email</p>
-                  <p className="text-blue-400">support@readmegenerator.com</p>
+                  <p className="text-blue-400"><a href="mailto:support@quickreadme.com" className="hover:underline">support@quickreadme.com</a></p>
                 </div>
                 
                 <div>
