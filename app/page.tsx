@@ -5,6 +5,9 @@ import { useEffect, useState, useRef } from "react";
 import GitHubAnalyzer from "./components/GitHubAnalyzer";
 import Header from "./components/Header";
 import CheckoutButton from '@/app/components/CheckoutButton';
+import AuthModal from '@/app/components/AuthModal';
+import { useSession } from "next-auth/react";
+import Head from 'next/head';
 
 // Counter animation component
 interface AnimatedCounterProps {
@@ -122,40 +125,123 @@ export default function Home() {
     };
   }, []);
 
+  // State for auth modal
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const { data: session } = useSession();
+
+  // Function to handle generate button click
+  const handleGenerateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!session) {
+      e.preventDefault();
+      setShowAuthModal(true);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+      <Head>
+        <title>QuickReadme</title>
+        <meta name="description" content="AI-powered README generator" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
       <Header />
+      
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+      />
       
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 md:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center mb-6">
-            <span className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 text-transparent bg-clip-text">Quick</span>
-            <span className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 text-transparent bg-clip-text">Readme</span>
-            <span className="relative w-3 h-3 md:w-4 md:h-4 ml-1 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 animate-pulse"></span>
-          </div>
-          <h2 className="text-2xl md:text-3xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            Transform your GitHub repositories with AI-powered README generation. 
-            Stand out with professional documentation that converts visitors into contributors.
-          </h2>
-          <div className="flex flex-col sm:flex-row sm:justify-center gap-4 w-full max-w-md mx-auto sm:max-w-none">
-            <Link 
-              href="/generator" 
-              className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-blue-500/25 flex-1 sm:flex-initial text-center"
-            >
-              Generate Your README
-            </Link>
-            <button 
-              onClick={() => {
-                const featuresSection = document.getElementById('features');
-                if (featuresSection) {
-                  featuresSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="w-full sm:w-auto px-6 py-3 bg-gray-800 rounded-lg text-lg font-semibold hover:bg-gray-700 transition-all transform hover:scale-105 flex-1 sm:flex-initial text-center"
-            >
-              See Features
-            </button>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            {/* Left Column - Text Content (3/5 width) */}
+            <div className="lg:col-span-3 text-left">
+              <span className="inline-block px-4 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full text-blue-400 font-medium text-sm mb-4">
+                AI-POWERED README GENERATOR
+              </span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                <span className="block">Stop wasting hours</span>
+                <span className="block bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 text-transparent bg-clip-text">on README files</span>
+              </h1>
+              <p className="text-xl text-gray-300 mb-8">
+                Most developers hate writing documentation. QuickReadme analyzes your GitHub repo and creates professional READMEs in seconds, helping your projects get noticed and attract more contributors.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md mb-6">
+                <Link 
+                  href="/generator" 
+                  onClick={handleGenerateClick}
+                  className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-blue-500/25 flex-1 sm:flex-initial text-center"
+                >
+                  Generate
+                </Link>
+                <button 
+                  onClick={() => {
+                    const featuresSection = document.getElementById('features');
+                    if (featuresSection) {
+                      featuresSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="w-full sm:w-auto px-6 py-3 bg-gray-800 rounded-lg text-lg font-semibold hover:bg-gray-700 transition-all transform hover:scale-105 flex-1 sm:flex-initial text-center"
+                >
+                  See Features
+                </button>
+              </div>
+              <div className="flex items-center text-sm text-gray-400">
+                <svg className="h-5 w-5 mr-2 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>GitHub sign-in required to prevent bots and ensure quality.</span>
+              </div>
+            </div>
+            
+            {/* Right Column - Video (2/5 width) */}
+            <div className="lg:col-span-2 relative">
+              <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-700 aspect-video video-placeholder" 
+                   onClick={() => {
+                     // This function would open a video modal or start playing the video
+                     // For now, we'll just show the auth modal if user is not logged in
+                     if (!session) {
+                       setShowAuthModal(true);
+                     } else {
+                       // If you have a real video URL, you could open it here
+                       window.open('https://www.youtube.com/watch?v=your-video-id', '_blank');
+                     }
+                   }}>
+                {/* Replace 'your-video-id' with your actual YouTube video ID */}
+                <div className="relative pb-[56.25%] h-0 overflow-hidden max-w-full">
+                  {/* Comment out the iframe and uncomment when you have a real video */}
+                  {/* 
+                  <iframe 
+                    className="absolute top-0 left-0 w-full h-full"
+                    src="https://www.youtube.com/embed/your-video-id" 
+                    title="QuickReadme Demo" 
+                    frameBorder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowFullScreen
+                  ></iframe>
+                  */}
+                  
+                  {/* Video Placeholder - Replace this with your actual video when ready */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-purple-900/50 flex items-center justify-center p-4">
+                    <div className="text-center">
+                      <div className="w-14 h-14 mx-auto bg-white/10 rounded-full flex items-center justify-center mb-3 backdrop-blur-sm border border-white/30 video-play-button">
+                        <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <h3 className="text-lg font-bold mb-1">Watch Demo</h3>
+                      <p className="text-gray-300 text-sm mb-0">
+                        See how it works in 1 minute
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -215,9 +301,13 @@ export default function Home() {
       {/* Features Section */}
       <section id="features" className="py-20 px-4 md:px-8">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-16">
+          <h2 className="text-4xl font-bold text-center mb-6">
             Everything You Need for a Perfect README
           </h2>
+          <p className="text-center text-gray-300 mb-10 max-w-3xl mx-auto">
+            Create professional READMEs for your GitHub projects quickly and easily. 
+            <span className="text-blue-400"> GitHub sign-in required to prevent bots and ensure quality.</span>
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Feature 1 */}
             <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 hover:border-blue-500 transition-all">
@@ -652,9 +742,10 @@ export default function Home() {
           </p>
           <Link 
             href="/generator" 
+            onClick={handleGenerateClick}
             className="inline-block w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-blue-500/25 max-w-xs mx-auto sm:max-w-none"
           >
-            Generate Your README Now
+            Generate Now
           </Link>
         </div>
       </section>

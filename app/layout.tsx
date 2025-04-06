@@ -9,14 +9,24 @@ const geistSans = Geist({
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-geistimage.png-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "QuickReadme - AI-Powered README Generator",
-  description: "Create beautiful README files for your GitHub projects in seconds with QuickReadme",
-};
+  title: 'QuickReadme',
+  description: 'AI-powered README generator',
+  icons: [
+    {
+      rel: 'icon',
+      url: '/browser-logo.png',
+    },
+    {
+      rel: 'apple-touch-icon',
+      url: '/browser-logo.png',
+    }
+  ]
+}
 
 export default function RootLayout({
   children,
@@ -25,6 +35,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full bg-gray-900 text-white">
+      <head>
+        <link rel="icon" type="image/png" href="/browser-logo.png" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full bg-gradient-to-b from-blue-900 to-gray-900`}
       >
