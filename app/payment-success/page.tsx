@@ -8,7 +8,6 @@ export default function PaymentSuccessPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simple timeout to simulate verification
     const timer = setTimeout(() => {
       setLoading(false);
     }, 1500);
