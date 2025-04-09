@@ -48,42 +48,49 @@ const TEMPLATES = [
   {
     id: 'standard',
     name: 'Standard',
-    description: 'Clean and professional README template',
-    styleClass: 'devDocs',
+    description: 'Clean and professional README with essential sections and badges',
+    styleClass: 'standard',
     premium: false,
   },
   {
     id: 'minimal',
     name: 'Minimal',
-    description: 'Simple and concise README',
-    styleClass: 'minimalistPro',
+    description: 'Simple and concise README focused on getting started quickly',
+    styleClass: 'minimal',
     premium: false,
   },
   {
     id: 'developer',
     name: 'Developer',
-    description: 'GitHub-optimized README for working projects',
+    description: 'GitHub-optimized README with practical code examples',
     styleClass: 'developer',
+    premium: false,
+  },
+  {
+    id: 'detailed',
+    name: 'Detailed',
+    description: 'Comprehensive documentation with extensive explanations',
+    styleClass: 'detailed',
     premium: false,
   },
   {
     id: 'techShowcase',
     name: 'Tech Showcase',
-    description: 'Visually appealing README with code highlights',
+    description: 'Visually appealing README highlighting the tech stack',
     styleClass: 'techShowcase',
     premium: true,
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    description: 'Professional README for commercial projects',
+    description: 'Professional documentation for commercial projects',
     styleClass: 'enterprise',
     premium: true,
   },
   {
     id: 'modern',
     name: 'Modern',
-    description: 'Sleek, contemporary style with visual elements',
+    description: 'Sleek, contemporary style with clean formatting',
     styleClass: 'modern',
     premium: true,
   },
@@ -183,6 +190,11 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
     setRepoData(null);
 
     try {
+      // Check session token
+      if (!session?.accessToken) {
+        console.warn('No access token found in session');
+      }
+      
       const response = await fetch('/api/analyze-repo', {
         method: 'POST',
         headers: {
@@ -200,6 +212,11 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
       }
 
       const data = await response.json();
+      
+      if (!data || !data.name) {
+        throw new Error('Invalid repository data returned');
+      }
+      
       setRepoData(data);
       
       // Increment and save generation count for free users
@@ -209,7 +226,13 @@ export default function ReadmeGenerator({ initialRepoData }: ReadmeGeneratorProp
         localStorage.setItem('readmeGenerationCount', newCount.toString());
       }
     } catch (err: any) {
+      console.error('Error generating README:', err);
       setError(err.message || 'Failed to analyze repository. Please check the URL and try again.');
+      
+      // Handle authentication errors
+      if (err.message?.includes('API rate limit') || err.message?.includes('authentication')) {
+        setTimeout(() => setShowAuthAlert(true), 500);
+      }
     } finally {
       setIsLoading(false);
     }

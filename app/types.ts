@@ -19,6 +19,15 @@ export interface RepositoryData {
   issuesTotalCount?: number;
   hasWiki?: boolean;
   dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+  scripts?: Record<string, string>;
+  homepage?: string;
+  repository?: string;
+  author?: string;
+  contributors?: any[];
+  version?: string;
+  engines?: Record<string, string>;
   packageJson?: any;
   readmeContent?: string;
 } 

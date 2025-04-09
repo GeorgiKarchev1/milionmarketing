@@ -16,17 +16,17 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
   // Determine special styling based on template
   const specialStyles = useMemo(() => {
     switch (templateType) {
-      case 'hackerTerminal':
+      case 'standard':
         return {
-          className: "markdown-preview prose prose-invert max-w-none font-mono text-green-500 bg-black animate-fade-in",
+          className: "markdown-preview prose prose-invert max-w-none animate-fade-in",
           syntaxTheme: vscDarkPlus,
-          isTerminal: true
+          isStandard: true
         };
-      case 'playful':
+      case 'minimal':
         return {
-          className: "markdown-preview prose prose-invert max-w-none font-sans bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 p-6 rounded-lg border-2 border-pink-500/30 animate-fade-in",
-          syntaxTheme: oneDark,
-          isPlayful: true
+          className: "markdown-preview prose prose-invert max-w-none font-sans animate-fade-in bg-gray-900 p-6 rounded-lg",
+          syntaxTheme: vscDarkPlus,
+          isMinimalist: true
         };
       case 'developer':
         return {
@@ -34,13 +34,7 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
           syntaxTheme: vscDarkPlus,
           isDeveloper: true
         };
-      case 'minimalistPro':
-        return {
-          className: "markdown-preview prose prose-invert max-w-none font-sans animate-fade-in bg-gray-900 p-6 rounded-lg",
-          syntaxTheme: vscDarkPlus,
-          isMinimalist: true
-        };
-      case 'devDocs':
+      case 'detailed':
         return {
           className: "markdown-preview prose prose-invert max-w-none animate-fade-in",
           syntaxTheme: vscDarkPlus,
@@ -67,7 +61,8 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
       default:
         return {
           className: "markdown-preview prose prose-invert max-w-none animate-fade-in",
-          syntaxTheme: vscDarkPlus
+          syntaxTheme: vscDarkPlus,
+          isStandard: true
         };
     }
   }, [templateType]);
@@ -217,7 +212,7 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
             
             return (
               <code 
-                className={`${className} ${specialStyles.isTerminal ? 'text-green-500' : ''}`} 
+                className={`${className}`} 
                 {...props}
               >
                 {children}
@@ -293,8 +288,6 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
               ? <blockquote {...props} className="bg-blue-900/20 border-l-4 border-blue-500 p-4 my-4 italic" />
               : specialStyles.isMinimalist
                 ? <blockquote {...props} className="border-l-2 border-gray-500 pl-4 italic text-gray-300" />
-                : specialStyles.isPlayful
-                  ? <blockquote {...props} className="bg-pink-900/20 border-l-4 border-pink-500 p-4 my-4 rounded-r-lg font-medium text-pink-200 italic" />
                 : specialStyles.isDeveloper
                   ? <blockquote {...props} className="bg-indigo-900/10 border-l-4 border-indigo-500 p-4 my-4 rounded-r-lg" />
                 : <blockquote {...props} />,
@@ -310,18 +303,32 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
               ? <a {...props} className={`text-blue-400 font-medium hover:underline ${isImageShield ? 'inline-block mr-2' : ''}`} />
               : specialStyles.isTechShowcase
                 ? <a {...props} className={`text-blue-400 font-medium hover:text-blue-300 transition-colors ${isImageShield ? 'inline-block mr-2' : ''}`} />
-                : specialStyles.isPlayful
-                  ? <a {...props} className={`text-pink-400 font-medium hover:text-pink-300 transition-colors hover:underline decoration-wavy decoration-pink-300 ${isImageShield ? 'inline-block mr-2' : ''}`} />
                 : specialStyles.isDeveloper
                   ? <a {...props} className={`text-indigo-400 font-medium hover:text-indigo-300 transition-colors ${isImageShield ? 'inline-block mr-2' : ''}`} />
                 : <a {...props} className={isImageShield ? 'inline-block mr-2' : ''} />;
           },
           // Customize images for badges
           img: props => {
-            const isBadge = props.src && props.src.includes('img.shields.io');
+            const isBadge = props.src && (
+              props.src.includes('img.shields.io') || 
+              props.alt?.toLowerCase().includes('license') ||
+              props.alt?.toLowerCase().includes('version') ||
+              props.alt?.toLowerCase().includes('badge')
+            );
+            
+            // Fix badge URLs that might be incorrectly formatted
+            let src = props.src;
+            if (isBadge && src && src.includes('img.shields.io')) {
+              // Ensure proper URL encoding for shields.io badges
+              if (src.includes(' ')) {
+                src = src.replace(/ /g, '%20');
+              }
+            }
+            
             return (
               <img 
                 {...props} 
+                src={src}
                 className={isBadge ? 'inline-block h-6 mr-1 mb-0 align-middle' : 'max-w-full'} 
                 loading="lazy"
                 alt={props.alt || 'image'}
@@ -332,14 +339,10 @@ export default function MarkdownPreview({ markdown, templateType = 'default' }: 
           ul: props =>
             specialStyles.isTechShowcase
               ? <ul {...props} className="space-y-2 my-4" />
-              : specialStyles.isPlayful
-                ? <ul {...props} className="space-y-3 my-4" />
-                : <ul {...props} />,
+              : <ul {...props} />,
           li: props =>
             specialStyles.isTechShowcase
               ? <li {...props} className="flex items-start gap-2"><span className="text-blue-400 mt-1">•</span><span>{props.children}</span></li>
-              : specialStyles.isPlayful
-                ? <li {...props} className="flex items-start gap-2"><span className="text-pink-400 mt-1">✓</span><span className="text-purple-100">{props.children}</span></li>
               : <li {...props} />,
           // Add support for details and summary elements
           details: props => <details {...props} className="mb-2 border border-gray-700 rounded p-2" />,
